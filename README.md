@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt jupyterlab
 python -m jupyter lab
 ```
 
-Open [Heart Disease Prediction.ipynb](Heart%20Disease%20Prediction.ipynb). In the data-loading cell, replace the hard-coded local path with `pd.read_csv("Heart_Disease.csv")` to use the included CSV.
+Open [Heart Disease Prediction.ipynb](Heart%20Disease%20Prediction.ipynb). The data-loading cell reads the included `Heart_Disease.csv` from the notebook working directory. If it is missing, the error reports the expected path.
 
 ## What the saved run shows
 
