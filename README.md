@@ -13,9 +13,13 @@ python -m jupyter lab
 
 Open [Heart Disease Prediction.ipynb](Heart%20Disease%20Prediction.ipynb). The data-loading cell reads the included `Heart_Disease.csv` from the notebook working directory. If it is missing, the error reports the expected path.
 
-## What the saved run shows
+## Evaluation workflow
 
-The notebook uses six features: sex, age, cigarettes per day, total cholesterol, systolic blood pressure, and glucose. It fills missing values with overall feature means, then creates an unstratified 70/30 split. A scaler is fitted afterward, but the classifier uses the original, unscaled split.
+The notebook uses six features: sex, age, cigarettes per day, total cholesterol, systolic blood pressure, and glucose. It creates a stratified 70/30 split before fitting a pipeline with mean imputation, standardization and logistic regression. Each preprocessing step is fit on training data only, and the same pipeline transforms the holdout. The evaluation reports per-class precision and recall, accuracy, a training-majority baseline and a fixed-label confusion matrix.
+
+## Historical results (before the pipeline correction)
+
+The previous run used overall feature means, an unstratified split and an unscaled classifier. These metrics are retained for context, not claimed for the current pipeline.
 
 | Saved test-set metric | Value |
 | --- | ---: |
@@ -23,6 +27,6 @@ The notebook uses six features: sex, age, cigarettes per day, total cholesterol,
 | Always-predict-negative accuracy (1,084 / 1,272) | 85.22% |
 | Positive-class recall | 6% |
 
-The accuracy is close to the majority baseline and the model missed most positive cases. A stronger evaluation would split first, fit preprocessing on training data only, and report precision and recall on held-out data.
+The historical accuracy was close to the majority baseline and the model missed most positive cases. Run the revised notebook to obtain new holdout metrics; none are claimed here. A stratified holdout does not establish clinical validity or real-world performance.
 
 [MIT License](LICENSE)
